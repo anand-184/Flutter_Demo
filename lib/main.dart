@@ -55,20 +55,33 @@ class _HomePageState extends State<HomePage> {
             OutlinedButton(onPressed: (){
               setState(() {
                 name = namecontroller.text;
-               age = int.tryParse(agecontroller.text)!;
+                age = int.tryParse(agecontroller.text)!;
                 if ( name.isEmpty || age == Null){
-                  ScaffoldMessenger.of(context).showSnackBar(const
+                  /*ScaffoldMessenger.of(context).showSnackBar(const
                   SnackBar(content:
                   Text("Please add valid details"),
                   duration: Duration(seconds: 2),)
                   );
+                   */
+                  showAlert("ERROR","Please add valid details");
                 }else if (age<18){
-                  result="Sorry !$name Your not eligible to vote";
+                 /* ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content:
+                    Text("Sorry ! You're not eligible for voting"),
+                    duration: Duration(seconds: 5),);
+                  */
+
+                  showAlert("Eligibility","Sorry !$name You're not eligible for voting");
                 }
                 else{
-                  result="Congratulations $name You are eligible to vote";
-                  }
-              });
+                  /*ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content:Text("You're eligible for voting",),
+                  duration: Duration(seconds: 5),)
+                  );
+                  */
+                  showAlert("Eligibility","$name You're eligible for voting");
+                }
+              }
             }, child:const Text("Check Validity"))
           ],
         ),
@@ -77,4 +90,19 @@ class _HomePageState extends State<HomePage> {
     );
         
   }
+
+  void showAlert(String title,String message) {
+    showDialog(context: context, builder: (context) {
+      return AlertDialog(
+        title: Text(title),
+        content: Text(message),
+        actions: [
+          TextButton(onPressed: () {
+            Navigator.pop(context);
+          }, child: const Text("OK"))
+        ],
+      );
+    });
+  }
 }
+
